@@ -2758,9 +2758,9 @@
 
         <div class="form-success" id="lm-success" role="alert" aria-live="polite">
           <div class="form-success__icon" aria-hidden="true">✅</div>
-          <p>Se abrió WhatsApp con tu solicitud lista — solo envía el mensaje y te llega la guía.</p>
+          <p>Tu guía se está descargando.</p>
           <p style="margin-top:10px;font-size:14px">
-            <a id="lm-wa-fallback" href="https://wa.me/56964573590?text=Hola%20Dr.%20Pi%C3%B1a%2C%20quiero%20la%20Gu%C3%ADa%20M%C3%A9dica%20de%20Creatina" target="_blank" rel="noopener noreferrer">¿No se abrió WhatsApp? Toca aquí para pedir la guía</a>
+            <a id="lm-download-fallback" href="assets/guia-creatina.pdf" download="Guia-Medica-Creatina-Dr-Gerson-Pina.pdf">¿No se descargó? Toca aquí para bajarla directo</a>
           </p>
         </div>
       </div>
@@ -3101,15 +3101,26 @@
         return;
       }
 
-      // Enviar la solicitud por WhatsApp — canal principal, confiable en móvil
-      // (mailto: fallaba silenciosamente en celulares sin app de correo configurada)
-      var texto = encodeURIComponent(
-        'Hola Dr. Piña, soy ' + nombre + ' y quiero la Guía Médica de Creatina. Mi correo: ' + email
+      // Descarga directa del PDF — no depende de WhatsApp ni de que el celular
+      // tenga una app de correo configurada (a diferencia de mailto:, que ya
+      // fallaba en silencio antes). Esta es la entrega real, garantizada.
+      var pdfLink = document.createElement('a');
+      pdfLink.href = 'assets/guia-creatina.pdf';
+      pdfLink.download = 'Guia-Medica-Creatina-Dr-Gerson-Pina.pdf';
+      document.body.appendChild(pdfLink);
+      pdfLink.click();
+      document.body.removeChild(pdfLink);
+
+      // Aviso a Gerson por correo — best effort, puede no abrirse en algunos
+      // dispositivos (mismo límite que mailto: siempre tuvo), pero la entrega
+      // de la guía de arriba no depende de esto.
+      var asunto = encodeURIComponent('Nuevo lead — Guía de Creatina');
+      var cuerpo = encodeURIComponent(
+        'Nuevo lead desde la landing:\n\nNombre: ' + nombre + '\nCorreo: ' + email
       );
-      var waUrl = 'https://wa.me/56964573590?text=' + texto;
-      var fallback = document.getElementById('lm-wa-fallback');
-      if (fallback) fallback.href = waUrl;
-      window.open(waUrl, '_blank');
+      var mailtoUrl = 'mailto:dr.gersonpinachirinos@gmail.com?subject=' + asunto + '&body=' + cuerpo;
+      window.open(mailtoUrl, '_blank');
+
       form.style.display = 'none';
       success.style.display = 'block';
     });
