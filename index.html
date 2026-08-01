@@ -2029,177 +2029,6 @@
       text-decoration: underline;
     }
 
-    /* ============================================================
-       MODAL PRE-CONSULTA (Fase 2)
-    ============================================================ */
-    .pc-modal__box {
-      max-width: 600px;
-      border-top-color: var(--azul-primario);
-    }
-
-    /* Indicador de pasos */
-    .pc-steps {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: var(--space-4);
-      gap: 0;
-    }
-
-    .pc-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid var(--gris-borde);
-      background: var(--gris-azulado);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-heading);
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--gris-placeholder);
-      flex-shrink: 0;
-      transition: background 0.25s, border-color 0.25s, color 0.25s;
-    }
-
-    .pc-dot--active {
-      background: var(--azul-primario);
-      border-color: var(--azul-primario);
-      color: var(--blanco-puro);
-    }
-
-    .pc-dot--done {
-      background: var(--verde-confirmacion);
-      border-color: var(--verde-confirmacion);
-      color: var(--blanco-puro);
-    }
-
-    .pc-line {
-      flex: 1;
-      max-width: 72px;
-      height: 2px;
-      background: var(--gris-borde);
-      transition: background 0.25s;
-    }
-
-    .pc-line--done { background: var(--verde-confirmacion); }
-
-    /* Pasos (show/hide) */
-    .pc-step { }
-    .pc-step--hidden { display: none; }
-
-    .pc-step > h3 {
-      font-size: var(--text-h3);
-      color: var(--carbon);
-      margin-bottom: 6px;
-    }
-
-    .pc-step > p {
-      font-size: var(--text-body-sm);
-      color: var(--gris-body);
-      line-height: 1.6;
-      margin-bottom: var(--space-3);
-    }
-
-
-    /* Campos de formulario */
-    .pc-field { margin-bottom: var(--space-3); }
-
-    .pc-field label {
-      display: block;
-      font-size: var(--text-body-sm);
-      font-weight: 600;
-      color: var(--carbon);
-      margin-bottom: 6px;
-    }
-
-    .pc-field input,
-    .pc-field textarea {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1.5px solid var(--gris-borde);
-      border-radius: var(--border-radius-sm);
-      font-family: var(--font-body);
-      font-size: var(--text-body-sm);
-      color: var(--carbon);
-      background: var(--blanco-puro);
-      min-height: 48px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .pc-field textarea { min-height: 100px; resize: vertical; }
-
-    .pc-field input:focus,
-    .pc-field textarea:focus {
-      outline: none;
-      border-color: var(--azul-primario);
-      box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
-    }
-
-    .pc-field input.pc-error { border-color: var(--rojo-error); }
-
-    /* Checkboxes condiciones */
-    .pc-checks {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .pc-check-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: var(--text-body-sm);
-      color: var(--gris-body);
-      cursor: pointer;
-      line-height: 1.3;
-    }
-
-    .pc-check-label input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-      accent-color: var(--azul-primario);
-      cursor: pointer;
-    }
-
-    /* Navegación entre pasos */
-    .pc-nav {
-      display: flex;
-      gap: var(--space-2);
-      margin-top: var(--space-4);
-    }
-
-    .pc-nav .btn-outline {
-      color: var(--gris-body);
-      border-color: var(--gris-borde);
-    }
-
-    /* Pantalla de éxito */
-    .pc-success {
-      text-align: center;
-      padding: var(--space-3) 0 var(--space-2);
-    }
-
-    .pc-success__icon { font-size: 2.75rem; margin-bottom: var(--space-2); }
-
-    .pc-success h3 {
-      font-size: var(--text-h3);
-      color: var(--verde-confirmacion);
-      margin-bottom: var(--space-2);
-    }
-
-    .pc-success p {
-      font-size: var(--text-body-sm);
-      color: var(--gris-body);
-      line-height: 1.65;
-      margin-bottom: var(--space-4);
-      max-width: 420px;
-      margin-left: auto;
-      margin-right: auto;
-    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -2247,7 +2076,7 @@
       <span>Medicina Deportiva · Chile</span>
     </div>
     <!-- Booking URL: reemplazar con URL de Reservo.cl cuando esté disponible -->
-    <a href="https://wa.me/56964573590"
+    <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
        class="btn btn-whatsapp"
        target="_blank"
        rel="noopener noreferrer"
@@ -2289,7 +2118,7 @@
         </p>
 
         <div class="hero__ctas">
-          <a href="https://wa.me/56964573590"
+          <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
              class="btn btn-whatsapp"
              target="_blank"
              rel="noopener noreferrer">
@@ -2492,13 +2321,12 @@
     <p class="eyebrow section-eyebrow">Servicios y planes</p>
     <h2 id="planes-h2" class="section-title">Elige cómo quieres empezar</h2>
     <p class="planes__intro">
-      La consulta aislada está siempre disponible. Los planes, en cambio, están pensados para quienes quieren avanzar de verdad — con seguimiento, ajuste y acompañamiento médico continuo. <strong>Elige tu perfil y encuentra el plan que te corresponde.</strong>
+      Por ahora, la única forma de agendar es una Consulta Aislada. Si tu caso necesita seguimiento continuo, te lo indico en la misma consulta.
     </p>
 
-    <!-- CONSULTA AISLADA — opción de entrada sin perfil, sin compromiso de continuidad.
-         Sin data-path a propósito: la intercepta el flujo genérico del modal (va directo
-         a Reservo, sin cuestionario) — ver comentario "PLANES Y PRECIOS" en el JS del modal.
-         Duracion confirmada por Gerson (2026-07-22): 20 min (antes 15 min). Bullets siguen siendo propuesta. -->
+    <!-- CONSULTA AISLADA — único servicio activo (2026-07-26, a pedido de Gerson: planes
+         mensuales y evaluación crónica pausados, ver comentarios abajo). Duracion confirmada
+         por Gerson (2026-07-22): 20 min. Bullets siguen siendo propuesta. -->
     <div style="max-width:520px;margin:0 auto var(--space-6)">
       <div class="plan-card plan-card--individual fade-in-up">
         <div class="plan-badge">Consulta puntual</div>
@@ -2515,7 +2343,7 @@
           <li>Orientación clara sobre próximos pasos</li>
           <li>Sin evaluación completa previa necesaria</li>
         </ul>
-        <a href="https://wa.me/56964573590"
+        <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
            class="btn btn-primary btn-full"
            target="_blank" rel="noopener noreferrer">
           Agendar consulta aislada
@@ -2523,21 +2351,25 @@
       </div>
     </div>
 
-    <!-- Selector de perfil -->
+    <!-- ═══ SELECTOR DE PERFIL Y GRUPO CRÓNICO EN PAUSA (2026-07-26) ═══
+         Sin cards visibles bajo data-path="cronico" (ver más abajo), el selector no tiene
+         nada que filtrar. Comentado, no borrado — reactivar junto con C1/C2 si vuelven. -->
+    <!--
     <div class="planes__selector" role="group" aria-label="Filtrar planes por perfil">
       <button class="planes__path-btn planes__path-btn--active" data-path="all">Todos los planes</button>
       <button class="planes__path-btn" data-path="cronico">🫀 Soy paciente crónico</button>
-      <!-- Medicina deportiva en pausa hasta que Gerson termine el Diplomado (dic. 2026) —
-           boton oculto a proposito, reactivar junto con el grupo de planes deportivo abajo. -->
-      <!-- <button class="planes__path-btn" data-path="deportivo">🏃 Soy deportista</button> -->
     </div>
+    -->
 
     <div class="planes__grid" id="planes-grid">
 
-      <!-- ───── GRUPO CRÓNICO ───── -->
+      <!-- ═══ C1 (Consulta de Evaluación) Y C2 (Plan Salud Activa) EN PAUSA (2026-07-26) ═══
+           A pedido explícito de Gerson: por ahora solo Consulta Aislada queda reservable.
+           Comentado, no borrado. Incluye el group-label "🫀 Paciente crónico" (sin cards
+           visibles bajo ese data-path no tiene sentido mostrarlo). -->
+      <!--
       <div class="planes__group-label" data-path="cronico">🫀 Paciente crónico</div>
 
-      <!-- C1 — Crónico · Evaluación -->
       <div class="plan-card plan-card--cronico fade-in-up" data-path="cronico">
         <div class="plan-badge">Crónico · Inicio</div>
         <h3>Consulta de Evaluación</h3>
@@ -2560,7 +2392,6 @@
         </a>
       </div>
 
-      <!-- C2 — Crónico · Plan Salud Activa (RECOMENDADO) -->
       <div class="plan-card plan-card--cronico plan-card--recomendado fade-in-up" data-path="cronico" style="transition-delay:0.08s">
         <div class="plan-badge">⭐ Más elegido</div>
         <h3>Plan Salud Activa</h3>
@@ -2584,6 +2415,7 @@
           Quiero este plan
         </a>
       </div>
+      -->
 
       <!-- ═══ PLAN SALUD INTEGRAL ELIMINADO (2026-07-22, a pedido de Gerson) ═══
            Comentado, no borrado, por si se quiere retomar la idea más adelante
@@ -3003,7 +2835,7 @@
           <p>
             Los elementos que hacen la diferencia en este tipo de prescripción no requieren que estés físicamente presente. Requieren tiempo, preguntas correctas y que alguien con la formación adecuada interprete toda esa información en función de tu condición específica. Eso es exactamente lo que hago.
           </p>
-          <a href="https://wa.me/56964573590" class="faq__micro-cta" target="_blank" rel="noopener noreferrer">
+          <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD" class="faq__micro-cta" target="_blank" rel="noopener noreferrer">
             Agenda una consulta y compruébalo →
           </a>
         </div>
@@ -3039,7 +2871,7 @@
           <p>
             En mi experiencia clínica, el ejercicio bien prescrito es uno de los recursos más efectivos para el manejo de HTA y DM2. La palabra clave es "bien prescrito". Eso es lo que hace que sea seguro y beneficioso — y eso es exactamente lo que construimos juntos en la consulta.
           </p>
-          <a href="https://wa.me/56964573590" class="faq__micro-cta" target="_blank" rel="noopener noreferrer">
+          <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD" class="faq__micro-cta" target="_blank" rel="noopener noreferrer">
             Agenda tu evaluación →
           </a>
         </div>
@@ -3106,7 +2938,7 @@
       </p>
 
       <div class="cta-final__btns">
-        <a href="https://wa.me/56964573590"
+        <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
            class="btn btn-whatsapp"
            style="font-size:1.0625rem;padding:16px 36px"
            target="_blank" rel="noopener noreferrer">
@@ -3169,7 +3001,7 @@
 <!-- ============================================================
      STICKY AGENDAR BAR (mobile)
 ============================================================ -->
-<a href="https://wa.me/56964573590"
+<a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
    class="sticky-wa"
    id="sticky-wa"
    target="_blank"
@@ -3178,91 +3010,6 @@
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
   Agendar mi consulta
 </a>
-
-<!-- ============================================================
-     MODAL PRE-CONSULTA (Fase 2)
-============================================================ -->
-<div id="pc-modal" class="emergency-modal" role="dialog" aria-modal="true" aria-labelledby="pc-title" hidden>
-  <div class="emergency-modal__overlay" id="pc-overlay"></div>
-  <div class="emergency-modal__box pc-modal__box">
-    <button class="emergency-modal__close" id="pc-close" aria-label="Cerrar">✕</button>
-
-    <!-- Indicador de pasos -->
-    <div class="pc-steps" aria-hidden="true">
-      <div class="pc-dot pc-dot--active" id="pc-dot-1">1</div>
-      <div class="pc-line" id="pc-line-1"></div>
-      <div class="pc-dot" id="pc-dot-2">2</div>
-    </div>
-
-    <!-- PASO 1 — Datos + condición (el perfil ya se conoce: viene del plan Crónico o Deportivo elegido) -->
-    <div class="pc-step" id="pc-s1">
-      <h3 id="pc-title">Tus datos y situación</h3>
-      <p>Toda la información es confidencial y solo la verá el Dr. Piña.</p>
-
-      <div class="pc-field">
-        <label for="pc-nombre">Nombre *</label>
-        <input type="text" id="pc-nombre" placeholder="Tu nombre completo" autocomplete="given-name">
-      </div>
-
-      <div class="pc-field">
-        <label for="pc-email">Email *</label>
-        <input type="email" id="pc-email" placeholder="correo@ejemplo.com" autocomplete="email">
-      </div>
-
-      <!-- Condición crónica — solo se muestra cuando el perfil detectado es "cronico" -->
-      <div class="pc-field" id="pc-condicion-wrap">
-        <label>¿Qué condición tienes? (puedes marcar varias)</label>
-        <div class="pc-checks">
-          <label class="pc-check-label"><input type="checkbox" name="condicion" value="HTA"> Hipertensión</label>
-          <label class="pc-check-label"><input type="checkbox" name="condicion" value="DM2"> Diabetes tipo 2</label>
-          <label class="pc-check-label"><input type="checkbox" name="condicion" value="Dislipidemia"> Dislipidemia</label>
-          <label class="pc-check-label"><input type="checkbox" name="condicion" value="Obesidad"> Obesidad</label>
-          <label class="pc-check-label"><input type="checkbox" name="condicion" value="Otra"> Otra condición</label>
-          <label class="pc-check-label"><input type="checkbox" name="condicion" value="Sin diagnóstico"> Sin diagnóstico</label>
-        </div>
-      </div>
-
-      <div class="pc-nav">
-        <button class="btn btn-primary" id="pc-next-1" style="width:100%">Continuar →</button>
-      </div>
-    </div>
-
-    <!-- PASO 2 — Objetivo + envío -->
-    <div class="pc-step pc-step--hidden" id="pc-s2">
-      <h3>¿Qué quieres lograr?</h3>
-      <p>Una última pregunta. El Dr. Piña leerá tu respuesta antes de la consulta.</p>
-
-      <div class="pc-field">
-        <label for="pc-objetivo">Tu objetivo o consulta principal *</label>
-        <textarea id="pc-objetivo" placeholder="Ej: Quiero saber cómo empezar a trotar con mi hipertensión. Mi médico me dijo que haga ejercicio pero no me explicó cómo…"></textarea>
-      </div>
-
-      <div class="pc-field">
-        <label for="pc-medicamentos">¿Tomas medicamentos? <span style="font-weight:400;color:var(--gris-placeholder)">(opcional)</span></label>
-        <input type="text" id="pc-medicamentos" placeholder="Ej: Losartán 50mg, Metformina 850mg…">
-      </div>
-
-      <div class="pc-nav">
-        <button class="btn btn-outline" id="pc-prev-2">← Volver</button>
-        <button class="btn btn-primary" id="pc-submit" style="flex:1">Enviar pre-consulta →</button>
-      </div>
-    </div>
-
-    <!-- ÉXITO -->
-    <div class="pc-success pc-step--hidden" id="pc-success">
-      <div class="pc-success__icon">✅</div>
-      <h3>Listo, ahora elige tu horario</h3>
-      <p>Se abrió Reservo en una nueva pestaña para que agendes tu consulta. ¿No se abrió? Usa el botón de abajo.</p>
-      <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
-         id="pc-wa-cta"
-         class="btn btn-whatsapp btn-full"
-         target="_blank" rel="noopener noreferrer">
-        📅 Elegir mi horario →
-      </a>
-    </div>
-
-  </div>
-</div>
 
 <!-- ============================================================
      BOTÓN EMERGENCIA + MODAL
@@ -3407,141 +3154,6 @@
       }
     });
   });
-
-  // ============================================================
-  // MODAL PRE-CONSULTA (Fase 2)
-  // ============================================================
-  (function() {
-    var RESERVO_URL = 'https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD';
-    var modal      = document.getElementById('pc-modal');
-    var overlay    = document.getElementById('pc-overlay');
-    var closeBtn   = document.getElementById('pc-close');
-    if (!modal) return;
-
-    // Elementos de pasos
-    var steps    = [document.getElementById('pc-s1'), document.getElementById('pc-s2')];
-    var success  = document.getElementById('pc-success');
-    var dots     = [document.getElementById('pc-dot-1'), document.getElementById('pc-dot-2')];
-    var lines    = [document.getElementById('pc-line-1')];
-    var currentStep = 0;
-    // Perfil detectado automáticamente por la tarjeta de plan que abrió el modal
-    // ("cronico" o "deportivo") — ya no se pregunta, se infiere del data-path del plan.
-    var selectedProfile = '';
-
-    // Abrir / cerrar
-    function openPc() {
-      resetModal();
-      modal.removeAttribute('hidden');
-      document.body.style.overflow = 'hidden';
-      closeBtn.focus();
-    }
-
-    function closePc() {
-      modal.setAttribute('hidden', '');
-      document.body.style.overflow = '';
-    }
-
-    function resetModal() {
-      currentStep = 0;
-      showStep(0);
-      dots.forEach(function(d) { d.className = 'pc-dot'; });
-      lines.forEach(function(l) { l.className = 'pc-line'; });
-      dots[0].classList.add('pc-dot--active');
-      document.getElementById('pc-nombre').value = '';
-      document.getElementById('pc-email').value = '';
-      document.getElementById('pc-objetivo').value = '';
-      document.getElementById('pc-medicamentos').value = '';
-      document.querySelectorAll('.pc-checks input').forEach(function(cb) { cb.checked = false; });
-      success.classList.add('pc-step--hidden');
-      // El bloque de condición crónica solo aplica al perfil "cronico"
-      document.getElementById('pc-condicion-wrap').style.display = (selectedProfile === 'cronico') ? '' : 'none';
-    }
-
-    function showStep(idx) {
-      steps.forEach(function(s, i) {
-        if (i === idx) s.classList.remove('pc-step--hidden');
-        else s.classList.add('pc-step--hidden');
-      });
-      // Actualizar dots
-      dots.forEach(function(d, i) {
-        d.className = 'pc-dot';
-        if (i < idx) d.classList.add('pc-dot--done');
-        else if (i === idx) d.classList.add('pc-dot--active');
-      });
-      // Actualizar líneas
-      lines.forEach(function(l, i) {
-        l.className = i < idx ? 'pc-line pc-line--done' : 'pc-line';
-      });
-      currentStep = idx;
-    }
-
-    // Interceptar botones de "Agendar" del sitio:
-    // - Si el botón pertenece a una tarjeta de plan Crónico o Deportivo (data-path en
-    //   la tarjeta), el perfil ya se conoce → abre el modal directo en el paso de datos.
-    // - Los botones genéricos (nav, hero, barra sticky mobile, CTA final) representan un
-    //   control general/morbilidad general → van directo a Reservo, sin modal.
-    // Se excluye solo el botón de la pantalla de éxito, que ya tiene su propio destino.
-    document.querySelectorAll('a[href*="56964573590"]').forEach(function(link) {
-      if (link.closest('#pc-success')) return;
-      var planCard = link.closest('.plan-card[data-path]');
-      link.addEventListener('click', function(e) {
-        e.preventDefault();
-        if (planCard) {
-          selectedProfile = planCard.dataset.path;
-          openPc();
-        } else {
-          window.open(RESERVO_URL, '_blank');
-        }
-      });
-    });
-
-    // Cerrar
-    closeBtn.addEventListener('click', closePc);
-    overlay.addEventListener('click', closePc);
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && !modal.hasAttribute('hidden')) closePc();
-    });
-
-    // Paso 1 — datos + condición — validar y avanzar
-    document.getElementById('pc-next-1').addEventListener('click', function() {
-      var nombre = document.getElementById('pc-nombre');
-      var email  = document.getElementById('pc-email');
-      var ok = true;
-      [nombre, email].forEach(function(f) {
-        f.classList.remove('pc-error');
-        if (!f.value.trim() || (f.type === 'email' && !f.value.includes('@'))) {
-          f.classList.add('pc-error');
-          ok = false;
-        }
-      });
-      if (!ok) { nombre.focus(); return; }
-      showStep(1);
-      document.getElementById('pc-objetivo').focus();
-    });
-
-    // Paso 2 — objetivo — volver y envío
-    document.getElementById('pc-prev-2').addEventListener('click', function() { showStep(0); });
-
-    document.getElementById('pc-submit').addEventListener('click', function() {
-      var obj = document.getElementById('pc-objetivo');
-      obj.classList.remove('pc-error');
-      if (!obj.value.trim()) { obj.classList.add('pc-error'); obj.focus(); return; }
-
-      // NOTA: el cuestionario (condiciones, medicamentos, objetivo) ya no se envía por
-      // WhatsApp — solo se usa para orientar al paciente antes de agendar. Sin backend
-      // conectado (pendiente Fase 2), esta información no llega hoy al Dr. Piña por
-      // ningún canal; si se necesita que la reciba, hay que conectar un envío (email/
-      // WhatsApp/CRM) antes de publicar esto como definitivo.
-      window.open(RESERVO_URL, '_blank');
-
-      // Mostrar éxito
-      steps.forEach(function(s) { s.classList.add('pc-step--hidden'); });
-      dots.forEach(function(d) { d.className = 'pc-dot pc-dot--done'; });
-      lines.forEach(function(l) { l.className = 'pc-line pc-line--done'; });
-      success.classList.remove('pc-step--hidden');
-    });
-
-  })();
 
   // Selector de perfil en planes
   (function() {
