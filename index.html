@@ -1722,6 +1722,86 @@
     }
 
     /* ============================================================
+       MODAL VISITA DOMICILIARIA
+    ============================================================ */
+    .domicilio-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--padding-x-mobile);
+    }
+
+    .domicilio-modal[hidden] { display: none; }
+
+    .domicilio-modal__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .domicilio-modal__box {
+      position: relative;
+      background: var(--blanco-nieve);
+      border-radius: var(--border-radius-lg);
+      padding: clamp(24px,4vw,40px);
+      max-width: 480px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(15,32,68,0.3);
+      border-top: 4px solid var(--azul-primario);
+    }
+
+    .domicilio-modal__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--gris-azulado);
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--carbon);
+      transition: background 0.2s;
+    }
+
+    .domicilio-modal__close:hover { background: var(--gris-borde); }
+
+    .domicilio-modal__box h2 {
+      font-size: var(--text-h3);
+      color: var(--carbon);
+      margin-bottom: var(--space-2);
+      padding-right: 40px;
+    }
+
+    .domicilio-modal__box > p {
+      font-size: var(--text-body-sm);
+      color: var(--gris-body);
+      margin-bottom: var(--space-3);
+      line-height: 1.6;
+    }
+
+    .form-error {
+      display: none;
+      text-align: center;
+      font-size: var(--text-body-sm);
+      color: var(--rojo-error);
+      margin-top: var(--space-2);
+      line-height: 1.5;
+    }
+
+    .form-error a { text-decoration: underline; }
+
+    /* ============================================================
        PLANES DE PRECIOS (3 tiers)
     ============================================================ */
     .planes {
@@ -2404,10 +2484,9 @@
           <li>Ideal si el traslado o la movilidad es una barrera</li>
           <li>Sujeto a disponibilidad de agenda</li>
         </ul>
-        <a href="mailto:dr.gersonpinachirinos@gmail.com?subject=Consulta%20por%20Visita%20Domiciliaria"
-           class="btn btn-primary btn-full">
+        <button type="button" id="domicilio-open" class="btn btn-primary btn-full" aria-haspopup="dialog">
           Escríbeme para coordinar
-        </a>
+        </button>
       </div>
     </div>
 
@@ -3130,8 +3209,54 @@
 </div>
 
 <!-- ============================================================
+     MODAL VISITA DOMICILIARIA
+============================================================ -->
+<div id="domicilio-modal" class="domicilio-modal" role="dialog" aria-modal="true" aria-labelledby="domicilio-title" hidden>
+  <div class="domicilio-modal__overlay" id="domicilio-overlay"></div>
+  <div class="domicilio-modal__box">
+    <button class="domicilio-modal__close" id="domicilio-close" aria-label="Cerrar formulario de Visita Domiciliaria">✕</button>
+
+    <h2 id="domicilio-title">Coordinar Visita Domiciliaria</h2>
+    <p>Cuéntame tus datos y te contacto para coordinar día, hora y valor según tu dirección — dentro de Rengo.</p>
+
+    <form id="domicilio-form" novalidate>
+      <div class="form-group">
+        <label for="dom-nombre">Tu nombre</label>
+        <input type="text" id="dom-nombre" name="nombre" placeholder="Ingresa tu nombre" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="dom-contacto">Correo o teléfono de contacto</label>
+        <input type="text" id="dom-contacto" name="contacto" placeholder="correo@ejemplo.com o +56 9..." required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="dom-direccion">Dirección (dentro de Rengo)</label>
+        <input type="text" id="dom-direccion" name="direccion" placeholder="Calle, número, sector" required autocomplete="street-address">
+      </div>
+      <div class="form-group">
+        <label for="dom-mensaje">Motivo de la consulta (opcional)</label>
+        <input type="text" id="dom-mensaje" name="mensaje" placeholder="Cuéntame brevemente qué necesitas">
+      </div>
+      <button type="submit" class="btn btn-primary btn-full" id="dom-submit-btn">
+        Enviar solicitud
+      </button>
+      <p class="form-microcopy">Te responderé por el mismo medio de contacto que indiques.</p>
+    </form>
+
+    <div class="form-success" id="dom-success" role="alert" aria-live="polite">
+      <div class="form-success__icon" aria-hidden="true">✅</div>
+      <p>¡Listo! Tu solicitud fue enviada. Te contactaré a la brevedad para coordinar.</p>
+    </div>
+
+    <p class="form-error" id="dom-error" role="alert" aria-live="polite">
+      No se pudo enviar. Intenta de nuevo o escríbeme directo a <a href="mailto:dr.gersonpinachirinos@gmail.com">dr.gersonpinachirinos@gmail.com</a>.
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================
      JAVASCRIPT
 ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
   // Intersection Observer para animaciones fade-in-up
   (function() {
@@ -3292,6 +3417,102 @@
 
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && !modal.hasAttribute('hidden')) closeModal();
+    });
+  })();
+
+  // Modal + formulario Visita Domiciliaria — envío real vía EmailJS
+  // (reemplaza el botón mailto: anterior, que dependía de que el celular
+  // tuviera una app de correo configurada y a veces no enviaba nada).
+  //
+  // ⚠️ CONFIGURACIÓN PENDIENTE — reemplazar estos 3 valores con los de tu
+  // cuenta gratuita en https://www.emailjs.com (Email Services → conecta tu
+  // Gmail → copia el Service ID; Email Templates → crea uno con variables
+  // {{nombre}} {{contacto}} {{direccion}} {{mensaje}} → copia el Template ID;
+  // Account → General → copia la Public Key). Hasta configurarlos, el
+  // formulario muestra el mensaje de error con el correo de respaldo.
+  (function() {
+    var EMAILJS_PUBLIC_KEY  = 'TU_PUBLIC_KEY';
+    var EMAILJS_SERVICE_ID  = 'TU_SERVICE_ID';
+    var EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID';
+    var EMAILJS_CONFIGURADO = EMAILJS_PUBLIC_KEY.indexOf('TU_') !== 0
+      && EMAILJS_SERVICE_ID.indexOf('TU_') !== 0
+      && EMAILJS_TEMPLATE_ID.indexOf('TU_') !== 0;
+
+    var openBtn   = document.getElementById('domicilio-open');
+    var modal     = document.getElementById('domicilio-modal');
+    var closeBtn  = document.getElementById('domicilio-close');
+    var overlay   = document.getElementById('domicilio-overlay');
+    var form      = document.getElementById('domicilio-form');
+    var success   = document.getElementById('dom-success');
+    var errorMsg  = document.getElementById('dom-error');
+    var submitBtn = document.getElementById('dom-submit-btn');
+    if (!openBtn || !modal || !form) return;
+
+    if (EMAILJS_CONFIGURADO && window.emailjs) {
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
+
+    function openModal() {
+      modal.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !modal.hasAttribute('hidden')) closeModal();
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+
+      var nombre    = form.querySelector('#dom-nombre').value.trim();
+      var contacto  = form.querySelector('#dom-contacto').value.trim();
+      var direccion = form.querySelector('#dom-direccion').value.trim();
+      var mensaje   = form.querySelector('#dom-mensaje').value.trim();
+
+      if (!nombre || !contacto || !direccion) {
+        form.querySelectorAll('input[required]').forEach(function(inp) {
+          if (!inp.value.trim()) inp.style.borderColor = '#EF4444';
+        });
+        return;
+      }
+
+      if (!EMAILJS_CONFIGURADO) {
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        nombre: nombre,
+        contacto: contacto,
+        direccion: direccion,
+        mensaje: mensaje || '(sin detalle adicional)'
+      }).then(function() {
+        form.style.display = 'none';
+        success.style.display = 'block';
+      }).catch(function() {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar solicitud';
+        errorMsg.style.display = 'block';
+      });
+    });
+
+    form.querySelectorAll('input').forEach(function(inp) {
+      inp.addEventListener('input', function() { this.style.borderColor = ''; });
     });
   })();
 </script>
