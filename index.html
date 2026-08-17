@@ -377,44 +377,102 @@
     ============================================================ */
     .hero {
       background-color: var(--azul-noche);
-      padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 7vw, 80px);
+      padding: clamp(64px, 11vw, 128px) 0 clamp(56px, 9vw, 104px);
       position: relative;
       overflow: hidden;
     }
 
+    /* --- Fondo espacial 3D --- */
+    .hero__spatial {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero__grid {
+      position: absolute;
+      inset: -20% -30% 0 -30%;
+      background-image:
+        linear-gradient(rgba(0, 194, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 194, 255, 0.14) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(600px) rotateX(62deg);
+      transform-origin: bottom;
+      -webkit-mask-image: linear-gradient(to top, black, transparent 68%);
+      mask-image: linear-gradient(to top, black, transparent 68%);
+      opacity: 0.55;
+    }
+
+    .hero__orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: heroFloat 9s ease-in-out infinite;
+    }
+
+    .hero__orb--1 {
+      width: 240px; height: 240px; top: 4%; right: 6%;
+      background: radial-gradient(circle at 30% 30%, rgba(0, 194, 255, 0.55), rgba(29, 78, 216, 0.15) 60%, transparent 75%);
+    }
+
+    .hero__orb--2 {
+      width: 160px; height: 160px; bottom: 10%; left: 4%;
+      background: radial-gradient(circle at 35% 35%, rgba(29, 78, 216, 0.6), transparent 70%);
+      animation-delay: -3s;
+      animation-duration: 11s;
+    }
+
+    .hero__orb--3 {
+      width: 100px; height: 100px; top: 46%; left: 46%;
+      background: radial-gradient(circle at 35% 35%, rgba(0, 194, 255, 0.4), transparent 70%);
+      animation-delay: -6s;
+      animation-duration: 7s;
+      opacity: 0.7;
+    }
+
+    .hero__ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      animation: heroSpin 40s linear infinite;
+    }
+
+    .hero__ring--1 { width: 440px; height: 440px; top: -14%; right: -10%; }
+
+    .hero__ring--2 {
+      width: 300px; height: 300px; bottom: -8%; left: -6%;
+      border-color: rgba(0, 194, 255, 0.18);
+      animation-duration: 32s;
+      animation-direction: reverse;
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -24px, 0); }
+    }
+
+    @keyframes heroSpin {
+      from { transform: rotateX(70deg) rotateZ(0deg); }
+      to   { transform: rotateX(70deg) rotateZ(360deg); }
+    }
+
     .hero__inner {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-6);
-      align-items: center;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
     }
 
-    @media (min-width: 900px) {
-      .hero__inner {
-        grid-template-columns: 55fr 45fr;
-        gap: var(--space-8);
-      }
+    .hero__content {
+      max-width: 680px;
+      text-align: center;
     }
 
-    .hero__content { order: 2; }
+    .hero__chips { margin-bottom: var(--space-3); justify-content: center; }
 
-    @media (min-width: 900px) {
-      .hero__content { order: 1; }
-    }
-
-    .hero__photo-wrap { order: 1; display: flex; justify-content: center; }
-
-    @media (min-width: 900px) {
-      .hero__photo-wrap { order: 2; justify-content: flex-end; }
-    }
-
-    .hero__chips { margin-bottom: var(--space-3); }
-
-    .hero__kinetic { margin: var(--space-3) 0; }
-
-    @media (max-width: 899px) {
-      .hero__kinetic { margin: var(--space-3) auto; }
-    }
+    .hero__kinetic { margin: var(--space-3) auto; }
 
     .hero h1 {
       color: var(--blanco-puro);
@@ -426,33 +484,19 @@
       font-size: var(--text-subtitle);
       color: rgba(255,255,255,0.82);
       line-height: 1.6;
-      margin-bottom: var(--space-5);
+      margin: 0 auto var(--space-5);
       max-width: 520px;
-    }
-
-    @media (max-width: 899px) {
-      .hero h1, .hero__subtitle { text-align: center; }
-      .hero__chips { justify-content: center; }
     }
 
     .hero__ctas {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: var(--space-2);
     }
 
     @media (max-width: 899px) {
-      .hero__ctas { justify-content: center; }
       .hero__ctas .btn { width: 100%; max-width: 360px; }
-    }
-
-    .hero__photo {
-      width: clamp(200px, 40vw, 380px);
-      height: clamp(200px, 40vw, 380px);
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid var(--azul-primario);
-      box-shadow: var(--shadow-foto);
     }
 
     /* ============================================================
@@ -2037,6 +2081,7 @@
         transition-duration: 0.01ms !important;
       }
       .fade-in-up { opacity: 1 !important; transform: none !important; }
+      .hero__orb, .hero__ring { animation: none !important; }
     }
   </style>
 </head>
@@ -2076,7 +2121,7 @@
       <span>Medicina Deportiva · Chile</span>
     </div>
     <!-- Booking URL: reemplazar con URL de Reservo.cl cuando esté disponible -->
-    <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
+    <a href="https://agendamiento.reservo.cl/makereserva/agenda/i01brO70A0rJth3J9e71tde9s7I9aI"
        class="btn btn-whatsapp"
        target="_blank"
        rel="noopener noreferrer"
@@ -2091,6 +2136,14 @@
      HERO
 ============================================================ -->
 <section class="hero" id="inicio" aria-labelledby="hero-h1">
+  <div class="hero__spatial" aria-hidden="true">
+    <div class="hero__grid"></div>
+    <div class="hero__ring hero__ring--1"></div>
+    <div class="hero__ring hero__ring--2"></div>
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__orb hero__orb--3"></div>
+  </div>
   <div class="container">
     <div class="hero__inner">
 
@@ -2118,7 +2171,7 @@
         </p>
 
         <div class="hero__ctas">
-          <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
+          <a href="https://agendamiento.reservo.cl/makereserva/agenda/i01brO70A0rJth3J9e71tde9s7I9aI"
              class="btn btn-whatsapp"
              target="_blank"
              rel="noopener noreferrer">
@@ -2127,18 +2180,6 @@
           </a>
           <a href="#proceso" class="btn btn-outline">¿Cómo funciona?</a>
         </div>
-      </div>
-
-      <!-- Columna foto -->
-      <div class="hero__photo-wrap fade-in-up" style="transition-delay:0.15s">
-        <img
-          src="assets/gerson-perfil.jpg"
-          alt="Dr. Gerson Piña, médico deportivo online en Chile, Diplomado en Medicina Deportiva en curso (PUC) — prescripción de ejercicio segura para pacientes con hipertensión, diabetes y obesidad"
-          class="hero__photo"
-          width="380"
-          height="380"
-          loading="eager"
-        >
       </div>
 
     </div>
@@ -2343,10 +2384,29 @@
           <li>Orientación clara sobre próximos pasos</li>
           <li>Sin evaluación completa previa necesaria</li>
         </ul>
-        <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
+        <a href="https://agendamiento.reservo.cl/makereserva/agenda/i01brO70A0rJth3J9e71tde9s7I9aI"
            class="btn btn-primary btn-full"
            target="_blank" rel="noopener noreferrer">
           Agendar consulta aislada
+        </a>
+      </div>
+    </div>
+
+    <!-- VISITA DOMICILIARIA — sin precio publicado, coordinación por correo (a pedido de Gerson, 2026-08-16) -->
+    <div style="max-width:520px;margin:0 auto var(--space-6)">
+      <div class="plan-card plan-card--individual fade-in-up">
+        <div class="plan-badge">A domicilio · Rengo</div>
+        <h3>Visita Domiciliaria</h3>
+        <p class="plan-card__desc">Para quienes prefieren una evaluación médica presencial, en la comodidad de su hogar, dentro de Rengo.</p>
+        <p class="plan-nota">Valor y disponibilidad varían según dirección — coordinamos los detalles por correo antes de confirmar.</p>
+        <ul class="plan-list">
+          <li>Evaluación médica presencial en tu domicilio, dentro de Rengo</li>
+          <li>Ideal si el traslado o la movilidad es una barrera</li>
+          <li>Sujeto a disponibilidad de agenda</li>
+        </ul>
+        <a href="mailto:dr.gersonpinachirinos@gmail.com?subject=Consulta%20por%20Visita%20Domiciliaria"
+           class="btn btn-primary btn-full">
+          Escríbeme para coordinar
         </a>
       </div>
     </div>
@@ -2835,7 +2895,7 @@
           <p>
             Los elementos que hacen la diferencia en este tipo de prescripción no requieren que estés físicamente presente. Requieren tiempo, preguntas correctas y que alguien con la formación adecuada interprete toda esa información en función de tu condición específica. Eso es exactamente lo que hago.
           </p>
-          <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD" class="faq__micro-cta" target="_blank" rel="noopener noreferrer">
+          <a href="https://agendamiento.reservo.cl/makereserva/agenda/i01brO70A0rJth3J9e71tde9s7I9aI" class="faq__micro-cta" target="_blank" rel="noopener noreferrer">
             Agenda una consulta y compruébalo →
           </a>
         </div>
@@ -2871,7 +2931,7 @@
           <p>
             En mi experiencia clínica, el ejercicio bien prescrito es uno de los recursos más efectivos para el manejo de HTA y DM2. La palabra clave es "bien prescrito". Eso es lo que hace que sea seguro y beneficioso — y eso es exactamente lo que construimos juntos en la consulta.
           </p>
-          <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD" class="faq__micro-cta" target="_blank" rel="noopener noreferrer">
+          <a href="https://agendamiento.reservo.cl/makereserva/agenda/i01brO70A0rJth3J9e71tde9s7I9aI" class="faq__micro-cta" target="_blank" rel="noopener noreferrer">
             Agenda tu evaluación →
           </a>
         </div>
@@ -2938,7 +2998,7 @@
       </p>
 
       <div class="cta-final__btns">
-        <a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
+        <a href="https://agendamiento.reservo.cl/makereserva/agenda/i01brO70A0rJth3J9e71tde9s7I9aI"
            class="btn btn-whatsapp"
            style="font-size:1.0625rem;padding:16px 36px"
            target="_blank" rel="noopener noreferrer">
@@ -2951,6 +3011,16 @@
       </div>
 
       <p class="cta-final__micro">Confirmación instantánea. Sin compromiso. Cancela hasta 24h antes.</p>
+
+      <!-- Widget de agenda embebido (Reservo) -->
+      <div style="max-width:480px;margin:var(--space-5) auto 0">
+        <iframe
+          title="Agenda tu consulta online — Dr. Gerson Piña"
+          style="overflow:hidden;border-radius:10px;width:100%;display:block"
+          src="https://agendamiento.reservo.cl/makereserva/agenda/i01brO70A0rJth3J9e71tde9s7I9aI"
+          width="100%" height="600" frameborder="0" loading="lazy"></iframe>
+        <a href="https://www.reservo.cl" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:6px;font-size:var(--text-caption);color:rgba(255,255,255,0.55)">Powered by Reservo</a>
+      </div>
     </div>
   </div>
 </section>
@@ -3001,7 +3071,7 @@
 <!-- ============================================================
      STICKY AGENDAR BAR (mobile)
 ============================================================ -->
-<a href="https://agendamiento.reservo.cl/makereserva/agenda/f0Dai1G0f05fnE8J9511teY9e6H9JD"
+<a href="https://agendamiento.reservo.cl/makereserva/agenda/i01brO70A0rJth3J9e71tde9s7I9aI"
    class="sticky-wa"
    id="sticky-wa"
    target="_blank"
