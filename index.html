@@ -2481,7 +2481,7 @@
       </div>
     </div>
 
-    <!-- VISITA DOMICILIARIA — sin precio publicado, coordinación por correo (a pedido de Gerson, 2026-08-16) -->
+    <!-- VISITA DOMICILIARIA — sin precio publicado (a pedido de Gerson, 2026-08-16); desde 2026-10-26 se solicita por el formulario del CRM -->
     <div style="max-width:520px;margin:0 auto var(--space-6)">
       <div class="plan-card plan-card--individual fade-in-up">
         <div class="plan-badge">A domicilio · Rengo</div>
@@ -2493,9 +2493,10 @@
           <li>Ideal si el traslado o la movilidad es una barrera</li>
           <li>Sujeto a disponibilidad de agenda</li>
         </ul>
-        <button type="button" id="domicilio-open" class="btn btn-primary btn-full" aria-haspopup="dialog">
-          Escríbeme para coordinar
-        </button>
+        <!-- 2026-10-26: lleva al formulario del CRM (filtro de urgencias, consentimiento y registro), reemplaza el modal de EmailJS -->
+        <a href="https://crm-personal-tawny.vercel.app/solicitud" class="btn btn-primary btn-full">
+          Solicitar visita
+        </a>
       </div>
     </div>
 
@@ -2862,15 +2863,13 @@
         <div class="lead-magnet__badge">Gratis</div>
         <h2 id="lm-h2">Guía Médica de Creatina:<br>¿La necesito si hago o no hago ejercicio?</h2>
         <p style="font-size:var(--text-body);color:var(--gris-body);margin-top:var(--space-2);line-height:1.65">
-          La creatina es el suplemento más estudiado de la historia. Pero casi nadie explica cuándo sí, cuándo no, y cómo varía según tu nivel de actividad física. Esta guía lo hace — con evidencia real, sin exageración.
+          Una guía para entender qué muestra la evidencia sobre la creatina, sus límites y cuándo conviene consultar antes de tomarla. Incluye orientación general de uso; no reemplaza una evaluación individual.
         </p>
         <ul class="lead-magnet__bullets">
-          <li>Qué es la creatina y cómo actúa en el músculo y el cerebro</li>
-          <li>Beneficios documentados para personas SIN actividad física regular</li>
-          <li>Cómo maximizar su efecto si entrenas fuerza, natación o deportes de equipo</li>
-          <li>Dosis según tu perfil (sedentario / activo / deportista)</li>
-          <li>Quién NO debería tomarla sin supervisión médica</li>
-          <li>Respuestas a los mitos más comunes sobre retención de líquidos y riñones</li>
+          <li>Qué muestra la evidencia sobre músculo, sin entrenar</li>
+          <li>Qué muestra la evidencia sobre memoria y concentración</li>
+          <li>Dosis, forma de uso y perfil de seguridad</li>
+          <li>Cuándo conviene consultar antes de empezar a tomarla</li>
         </ul>
       </div>
 
