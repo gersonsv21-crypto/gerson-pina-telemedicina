@@ -1057,78 +1057,6 @@
     }
 
     /* ============================================================
-       TESTIMONIOS
-    ============================================================ */
-    .testimonios {
-      background: var(--azul-noche);
-      padding: clamp(48px, 7vw, 80px) 0;
-    }
-
-    .testimonios h2 { color: var(--blanco-puro); text-align: center; margin-bottom: clamp(32px, 5vw, 48px); }
-
-    .testimonios__grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-    }
-
-    @media (min-width: 768px) {
-      .testimonios__grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .testimonio-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: var(--border-radius-lg);
-      padding: clamp(24px, 3vw, 36px);
-      transition: transform 0.25s ease;
-    }
-
-    .testimonio-card:hover { transform: translateY(-3px); }
-
-    .testimonio-stars {
-      display: flex;
-      gap: 3px;
-      margin-bottom: var(--space-2);
-      font-size: 1.1rem;
-    }
-
-    .star { color: var(--ambar-cta); }
-
-    .testimonio-card__label {
-      font-size: var(--text-eyebrow);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--cian-kinetico);
-      margin-bottom: 6px;
-    }
-
-    .testimonio-card__text {
-      font-size: var(--text-body-sm);
-      color: rgba(255,255,255,0.85);
-      line-height: 1.7;
-      margin-bottom: var(--space-3);
-    }
-
-    .testimonio-card__author {
-      font-size: var(--text-caption);
-      color: rgba(255,255,255,0.5);
-      font-style: italic;
-    }
-
-    .testimonios__legal {
-      text-align: center;
-      margin-top: var(--space-5);
-      font-size: var(--text-caption);
-      color: rgba(255,255,255,0.45);
-      font-style: italic;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* ============================================================
        LEAD MAGNET
     ============================================================ */
     .lead-magnet {
@@ -2804,51 +2732,6 @@
         <p>Por primera vez alguien no solo me da la indicación — me explica cómo seguirla, por qué y qué hacer si algo no sale como esperaba.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     TESTIMONIOS
-============================================================ -->
-<section class="testimonios" id="testimonios" aria-labelledby="testimonios-h2">
-  <div class="container">
-    <h2 id="testimonios-h2">Lo que dicen quienes ya empezaron</h2>
-
-    <div class="testimonios__grid">
-
-      <div class="testimonio-card fade-in-up">
-        <div class="testimonio-stars" aria-label="5 de 5 estrellas">
-          <span class="star" aria-hidden="true">★</span>
-          <span class="star" aria-hidden="true">★</span>
-          <span class="star" aria-hidden="true">★</span>
-          <span class="star" aria-hidden="true">★</span>
-          <span class="star" aria-hidden="true">★</span>
-        </div>
-        <blockquote class="testimonio-card__text">
-          "Cuando el Dr. Piña me explicó que mi medicamento para la presión en realidad me ayudaba a entrenar mejor en lugar de limitarme, fue un cambio de mentalidad total. Siempre pensé que tenía que parar si me costaba respirar. Resulta que estaba confundiendo el esfuerzo normal con una señal de alarma. Eso nunca me lo explicaron en años de controles."
-        </blockquote>
-        <p class="testimonio-card__author">— Marcela R., 54 años · Hipertensión arterial · Santiago</p>
-      </div>
-
-      <div class="testimonio-card fade-in-up" style="transition-delay:0.15s">
-        <div class="testimonio-stars" aria-label="5 de 5 estrellas">
-          <span class="star" aria-hidden="true">★</span>
-          <span class="star" aria-hidden="true">★</span>
-          <span class="star" aria-hidden="true">★</span>
-          <span class="star" aria-hidden="true">★</span>
-          <span class="star" aria-hidden="true">★</span>
-        </div>
-        <blockquote class="testimonio-card__text">
-          "Entreno natación y pesas hace años, pero cuando le pregunté al Dr. Piña si podía tomar creatina con mis controles de creatinina un poco elevados, me dio la explicación más completa que he escuchado — incluyendo qué exámenes pedir y cuándo hacer seguimiento. No me dijo 'mejor no' como todos los demás. Me explicó el por qué."
-        </blockquote>
-        <p class="testimonio-card__author">— Rodrigo V., 38 años · Deportista recreacional · Concepción</p>
-      </div>
-
-    </div>
-
-    <p class="testimonios__legal">
-      Los resultados varían según cada persona.
-    </p>
   </div>
 </section>
 
